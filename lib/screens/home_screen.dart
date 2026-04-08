@@ -92,8 +92,8 @@ class HomeScreen extends StatelessWidget {
                   NeomorphicCard(
                     borderRadius: 14,
                     padding: const EdgeInsets.all(10),
-                    child: const Icon(Icons.refresh, color: AppColors.onSurfaceVariant, size: 20),
                     onTap: p.refresh,
+                    child: const Icon(Icons.refresh, color: AppColors.onSurfaceVariant, size: 20),
                   ),
                 ]),
                 const SizedBox(height: 8),

@@ -27,17 +27,17 @@ class WeatherIconWidget extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         gradient: RadialGradient(colors: [
-          grad[0].withOpacity(0.18),
-          grad[1].withOpacity(0.06),
+          grad[0].withValues(alpha: 0.18),
+          grad[1].withValues(alpha: 0.06),
         ]),
         boxShadow: [
           BoxShadow(
-            color: grad[0].withOpacity(0.15),
+            color: grad[0].withValues(alpha: 0.15),
             blurRadius: 24,
             spreadRadius: 4,
           ),
           BoxShadow(
-            color: Colors.white.withOpacity(0.7),
+            color: Colors.white.withValues(alpha: 0.7),
             offset: const Offset(-4, -4),
             blurRadius: 12,
           ),

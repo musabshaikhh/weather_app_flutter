@@ -82,7 +82,7 @@ class _SearchScreenState extends State<SearchScreen> {
     }
     return ListView.separated(
       itemCount: p.searchResults.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 10),
+      separatorBuilder: (_, _) => const SizedBox(height: 10),
       itemBuilder: (ctx, i) {
         final city = p.searchResults[i];
         final saved = p.isSaved(city);
@@ -128,7 +128,7 @@ class _SearchScreenState extends State<SearchScreen> {
         Expanded(
           child: ListView.separated(
             itemCount: p.savedCities.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 10),
+            separatorBuilder: (_, _) => const SizedBox(height: 10),
             itemBuilder: (ctx, i) {
               final city = p.savedCities[i];
               return NeomorphicCard(

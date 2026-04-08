@@ -137,7 +137,7 @@ class _HourlyChart extends StatelessWidget {
           top: (h / 2) * i,
           left: 0,
           right: 0,
-          child: Divider(height: 1, color: AppColors.outlineVariant.withOpacity(0.5)),
+          child: Divider(height: 1, color: AppColors.outlineVariant.withValues(alpha: 0.5)),
         )),
         // Temperature line + dots
         CustomPaint(
@@ -204,7 +204,7 @@ class _LinePainter extends CustomPainter {
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [AppColors.primary.withOpacity(0.2), AppColors.primary.withOpacity(0)],
+        colors: [AppColors.primary.withValues(alpha: 0.2), AppColors.primary.withValues(alpha: 0)],
       ).createShader(Rect.fromLTWH(0, 0, width, height)));
 
     canvas.drawPath(path, paint);

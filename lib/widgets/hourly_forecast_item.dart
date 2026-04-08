@@ -26,7 +26,7 @@ class HourlyForecastItem extends StatelessWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: grad[0].withOpacity(0.3),
+                  color: grad[0].withValues(alpha: 0.3),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -63,7 +63,7 @@ class HourlyForecastItem extends StatelessWidget {
               style: TextStyle(
                 fontSize: 10,
                 color: isNow
-                    ? Colors.white.withOpacity(0.8)
+                    ? Colors.white.withValues(alpha: 0.8)
                     : const Color(0xFF60a5fa),
               ),
             ),

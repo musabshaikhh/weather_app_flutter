@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import '../core/theme/app_theme.dart';
 import '../core/utils/weather_utils.dart';
+import '../data/models/weather_model.dart';
 import '../providers/weather_provider.dart';
 import '../widgets/neomorphic_card.dart';
 import '../widgets/weather_icon_widget.dart';
@@ -59,7 +60,7 @@ class DetailsScreen extends StatelessWidget {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: WeatherUtils.getGradientColors(w.weatherCode)[0].withOpacity(0.3),
+                      color: WeatherUtils.getGradientColors(w.weatherCode)[0].withValues(alpha: 0.3),
                       blurRadius: 20,
                       offset: const Offset(0, 8),
                     ),
@@ -72,7 +73,7 @@ class DetailsScreen extends StatelessWidget {
                     Text('${w.temperature.round()}°',
                         style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w300, color: Colors.white, height: 1)),
                     Text(w.description, style: const TextStyle(fontSize: 16, color: Colors.white, fontWeight: FontWeight.w500)),
-                    Text(w.cityName, style: TextStyle(fontSize: 13, color: Colors.white.withOpacity(0.8))),
+                    Text(w.cityName, style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.8))),
                   ]),
                 ]),
               ).animate().fade(duration: 500.ms).slideY(begin: 0.05),
@@ -194,14 +195,14 @@ class DetailsScreen extends StatelessWidget {
     });
   }
 
-  String _buildOutlookText(weather) {
-    final desc = weather.description as String;
-    final h = weather.humidity as int;
-    final uv = weather.uvIndex as double;
+  String _buildOutlookText(WeatherModel weather) {
+    final desc = weather.description;
+    final h = weather.humidity;
+    final uv = weather.uvIndex;
     return '$desc conditions are expected throughout the day. '
         '${h > 70 ? 'High humidity may make it feel uncomfortable. ' : ''}'
         '${uv > 6 ? 'High UV index — sunscreen is recommended. ' : uv > 3 ? 'Moderate UV — light sun protection advised. ' : ''}'
-        'Wind speed is ${(weather.windSpeed as double).round()} km/h from the ${WeatherUtils.formatWindDirection(weather.windDirection as int)}.';
+        'Wind speed is ${weather.windSpeed.round()} km/h from the ${WeatherUtils.formatWindDirection(weather.windDirection)}.';
   }
 }
 
@@ -220,7 +221,7 @@ class _DetailCard extends StatelessWidget {
       child: Row(children: [
         Container(
           padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(shape: BoxShape.circle, color: color.withOpacity(0.12)),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: color.withValues(alpha: 0.12)),
           child: Icon(icon, color: color, size: 20),
         ),
         const SizedBox(width: 10),
